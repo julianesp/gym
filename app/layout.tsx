@@ -20,6 +20,9 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "GymSaaS - Gestión Inteligente para Gimnasios",
   description: "Plataforma SaaS para gestión completa de gimnasios: membresías, asistencias, tiqueteras y más",
+  // El ícono vive en public/: como app/favicon.ico, next-on-pages lo enrutaba
+  // como función edge y respondía el .ico en la ruta "/".
+  icons: { icon: "/favicon.ico" },
 };
 
 export default function RootLayout({

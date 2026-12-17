@@ -40,7 +40,7 @@ export async function POST(request: NextRequest) {
   await db
     .prepare(
       `INSERT INTO gyms (id, owner_id, name, description, address, phone, email, trial_ends_at)
-       VALUES (?, ?, ?, ?, ?, ?, ?, datetime('now', '+7 days'))`
+       VALUES (?, ?, ?, ?, ?, ?, ?, datetime('now', '+14 days'))`
     )
     .bind(
       gymId,

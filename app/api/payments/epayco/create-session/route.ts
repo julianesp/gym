@@ -23,7 +23,9 @@ export async function POST(request: NextRequest) {
     };
 
     const publicKey = process.env.EPAYCO_PUBLIC_KEY;
-    const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? "https://gymsaas.vercel.app";
+    // Origen del propio request: NEXT_PUBLIC_* se incrusta al compilar y podría
+    // quedar apuntando a localhost si el build se hizo con .env.local.
+    const appUrl = new URL(request.url).origin;
 
     if (!publicKey) {
       return NextResponse.json({ error: "Pasarela de pagos no configurada" }, { status: 500 });
@@ -33,9 +35,9 @@ export async function POST(request: NextRequest) {
       key: publicKey,
       test: process.env.EPAYCO_TEST === "true",
       invoice: body.reference,
-      amount: "39900",
+      amount: "79900",
       tax: "0",
-      tax_base: "39900",
+      tax_base: "79900",
       currency: "COP",
       name_billing: body.customerName,
       address_billing: body.customerAddress,

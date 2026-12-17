@@ -122,7 +122,7 @@ export default function FeedbackPage() {
             </p>
             <button
               onClick={() => setShowForm(!showForm)}
-              className="flex items-center gap-2 bg-red-500 hover:bg-red-600 text-white px-6 py-3 rounded-lg font-medium transition-colors"
+              className="flex items-center gap-2 bg-brand hover:bg-brand-hover text-white px-6 py-3 rounded-lg font-medium transition-colors"
             >
               <MessageSquare className="w-5 h-5" />
               Enviar Feedback
@@ -146,7 +146,7 @@ export default function FeedbackPage() {
                 required
                 value={formData.subject}
                 onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
-                className="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-red-500"
+                className="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-brand-ink"
                 placeholder="Ej: Agregar función de reportes mensuales"
               />
             </div>
@@ -159,7 +159,7 @@ export default function FeedbackPage() {
                 <select
                   value={formData.category}
                   onChange={(e) => setFormData({ ...formData, category: e.target.value })}
-                  className="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-red-500"
+                  className="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-brand-ink"
                 >
                   <option value="feature_request">Solicitud de función</option>
                   <option value="bug">Error/Bug</option>
@@ -175,7 +175,7 @@ export default function FeedbackPage() {
                 <select
                   value={formData.priority}
                   onChange={(e) => setFormData({ ...formData, priority: e.target.value })}
-                  className="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-red-500"
+                  className="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-brand-ink"
                 >
                   <option value="low">Baja</option>
                   <option value="normal">Normal</option>
@@ -194,7 +194,7 @@ export default function FeedbackPage() {
                 value={formData.message}
                 onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                 rows={6}
-                className="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-red-500"
+                className="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-brand-ink"
                 placeholder="Describe tu sugerencia, problema o pregunta en detalle..."
               />
             </div>
@@ -209,7 +209,7 @@ export default function FeedbackPage() {
               </button>
               <button
                 type="submit"
-                className="flex-1 bg-red-500 hover:bg-red-600 text-white px-6 py-3 rounded-lg font-medium transition-colors flex items-center justify-center gap-2"
+                className="flex-1 bg-brand hover:bg-brand-hover text-white px-6 py-3 rounded-lg font-medium transition-colors flex items-center justify-center gap-2"
               >
                 <Send className="w-5 h-5" />
                 Enviar Feedback

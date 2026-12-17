@@ -43,7 +43,7 @@ export default function UnauthorizedPage() {
           <div className="space-y-3">
             <Link
               href="/"
-              className="flex items-center justify-center gap-2 w-full bg-red-500 hover:bg-red-600 text-white px-6 py-3 rounded-lg font-medium transition-colors"
+              className="flex items-center justify-center gap-2 w-full bg-brand hover:bg-brand-hover text-white px-6 py-3 rounded-lg font-medium transition-colors"
             >
               <Home className="w-5 h-5" />
               Volver al Inicio

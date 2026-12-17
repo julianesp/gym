@@ -106,7 +106,7 @@ export default function MembersPage() {
         </div>
         <button
           onClick={() => { setShowModal(true); setError(null); }}
-          className="flex items-center gap-2 bg-red-500 hover:bg-red-600 text-white px-6 py-3 rounded-lg font-medium transition-colors"
+          className="flex items-center gap-2 bg-brand hover:bg-brand-hover text-white px-6 py-3 rounded-lg font-medium transition-colors"
         >
           <UserPlus className="w-5 h-5" />
           Nuevo Miembro
@@ -137,7 +137,7 @@ export default function MembersPage() {
                     required
                     value={form.full_name}
                     onChange={handleChange}
-                    className="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-2.5 text-white placeholder-gray-500 focus:outline-none focus:border-red-500"
+                    className="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-2.5 text-white placeholder-gray-500 focus:outline-none focus:border-brand-ink"
                     placeholder="Ej: Juan Pérez"
                   />
                 </div>
@@ -150,7 +150,7 @@ export default function MembersPage() {
                     required
                     value={form.email}
                     onChange={handleChange}
-                    className="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-2.5 text-white placeholder-gray-500 focus:outline-none focus:border-red-500"
+                    className="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-2.5 text-white placeholder-gray-500 focus:outline-none focus:border-brand-ink"
                     placeholder="correo@ejemplo.com"
                   />
                 </div>
@@ -163,7 +163,7 @@ export default function MembersPage() {
                       name="phone"
                       value={form.phone}
                       onChange={handleChange}
-                      className="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-2.5 text-white placeholder-gray-500 focus:outline-none focus:border-red-500"
+                      className="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-2.5 text-white placeholder-gray-500 focus:outline-none focus:border-brand-ink"
                       placeholder="+34 600 000 000"
                     />
                   </div>
@@ -174,7 +174,7 @@ export default function MembersPage() {
                       name="date_of_birth"
                       value={form.date_of_birth}
                       onChange={handleChange}
-                      className="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-2.5 text-white focus:outline-none focus:border-red-500"
+                      className="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-2.5 text-white focus:outline-none focus:border-brand-ink"
                     />
                   </div>
                 </div>
@@ -187,7 +187,7 @@ export default function MembersPage() {
                       name="emergency_contact"
                       value={form.emergency_contact}
                       onChange={handleChange}
-                      className="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-2.5 text-white placeholder-gray-500 focus:outline-none focus:border-red-500"
+                      className="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-2.5 text-white placeholder-gray-500 focus:outline-none focus:border-brand-ink"
                       placeholder="Nombre"
                     />
                   </div>
@@ -198,7 +198,7 @@ export default function MembersPage() {
                       name="emergency_phone"
                       value={form.emergency_phone}
                       onChange={handleChange}
-                      className="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-2.5 text-white placeholder-gray-500 focus:outline-none focus:border-red-500"
+                      className="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-2.5 text-white placeholder-gray-500 focus:outline-none focus:border-brand-ink"
                       placeholder="+34 600 000 000"
                     />
                   </div>
@@ -222,7 +222,7 @@ export default function MembersPage() {
                 <button
                   type="submit"
                   disabled={loading}
-                  className="flex items-center gap-2 bg-red-500 hover:bg-red-600 disabled:opacity-50 disabled:cursor-not-allowed text-white px-5 py-2.5 rounded-lg text-sm font-medium transition-colors"
+                  className="flex items-center gap-2 bg-brand hover:bg-brand-hover disabled:opacity-50 disabled:cursor-not-allowed text-white px-5 py-2.5 rounded-lg text-sm font-medium transition-colors"
                 >
                   {loading ? "Guardando..." : "Crear miembro"}
                 </button>
@@ -240,7 +240,7 @@ export default function MembersPage() {
           placeholder="Buscar por nombre o email..."
           value={searchTerm}
           onChange={(e) => setSearchTerm(e.target.value)}
-          className="w-full bg-gray-900 border border-gray-800 rounded-lg pl-12 pr-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-red-500"
+          className="w-full bg-gray-900 border border-gray-800 rounded-lg pl-12 pr-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-brand-ink"
         />
       </div>
 
@@ -262,7 +262,7 @@ export default function MembersPage() {
               <tr key={member.id} className="border-b border-gray-800 hover:bg-gray-800/50">
                 <td className="px-6 py-4">
                   <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 bg-gradient-to-br from-red-500 to-orange-500 rounded-full flex items-center justify-center text-white font-semibold">
+                    <div className="w-10 h-10 bg-gradient-to-br from-brand to-neutral-500 rounded-full flex items-center justify-center text-white font-semibold">
                       {member.name.charAt(0)}
                     </div>
                     <span className="text-white font-medium">{member.name}</span>

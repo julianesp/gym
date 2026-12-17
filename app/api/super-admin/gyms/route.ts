@@ -5,7 +5,7 @@ import { currentUser } from "@clerk/nextjs/server";
 import { isSuperAdmin } from "@/lib/auth/permissions";
 import { NextRequest, NextResponse } from "next/server";
 
-const MONTHLY_PRICE = 39900; // COP — precio de la suscripción GymSaaS
+const MONTHLY_PRICE = 79900; // COP — precio de la suscripción GymSaaS
 
 type GymRow = {
   id: string;

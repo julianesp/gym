@@ -91,8 +91,8 @@ export default function OnboardingPage() {
         {/* Header */}
         <div className="text-center mb-8">
           <div className="flex justify-center mb-4">
-            <div className="bg-red-500/10 p-4 rounded-full">
-              <Dumbbell className="w-12 h-12 text-red-500" />
+            <div className="bg-white/5 p-4 rounded-full">
+              <Dumbbell className="w-12 h-12 text-brand-ink" />
             </div>
           </div>
           <h1 className="text-3xl font-bold text-white mb-1">
@@ -107,7 +107,7 @@ export default function OnboardingPage() {
             <div key={s.n} className="flex items-center gap-2 flex-1">
               <div className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold flex-shrink-0 ${
                 step > s.n ? "bg-green-500 text-white" :
-                step === s.n ? "bg-red-500 text-white" :
+                step === s.n ? "bg-brand text-white ring-1 ring-brand-ink" :
                 "bg-gray-800 text-gray-500"
               }`}>
                 {step > s.n ? <Check className="w-4 h-4" /> : s.n}
@@ -125,7 +125,7 @@ export default function OnboardingPage() {
         {/* Progress bar */}
         <div className="w-full bg-gray-800 rounded-full h-1.5 mb-8">
           <div
-            className="bg-red-500 h-1.5 rounded-full transition-all duration-300"
+            className="bg-brand-ink h-1.5 rounded-full transition-all duration-300"
             style={{ width: `${progressPct}%` }}
           />
         </div>
@@ -147,7 +147,7 @@ export default function OnboardingPage() {
                   type="text" required
                   value={formData.gymName}
                   onChange={e => set("gymName", e.target.value)}
-                  className="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-red-500"
+                  className="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-brand-ink"
                   placeholder="Ej: FitZone Gym"
                 />
               </div>
@@ -158,7 +158,7 @@ export default function OnboardingPage() {
                   rows={3}
                   value={formData.description}
                   onChange={e => set("description", e.target.value)}
-                  className="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-red-500 resize-none"
+                  className="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-brand-ink resize-none"
                   placeholder="Describe brevemente tu gimnasio..."
                 />
               </div>
@@ -167,7 +167,7 @@ export default function OnboardingPage() {
                 type="button"
                 disabled={!formData.gymName.trim()}
                 onClick={() => setStep(2)}
-                className="w-full bg-red-500 hover:bg-red-600 disabled:bg-gray-700 disabled:cursor-not-allowed text-white px-6 py-3 rounded-lg font-medium transition-colors"
+                className="w-full bg-brand hover:bg-brand-hover disabled:bg-gray-700 disabled:cursor-not-allowed text-white px-6 py-3 rounded-lg font-medium transition-colors"
               >
                 Continuar
               </button>
@@ -188,7 +188,7 @@ export default function OnboardingPage() {
                   type="text" required
                   value={formData.address}
                   onChange={e => set("address", e.target.value)}
-                  className="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-red-500"
+                  className="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-brand-ink"
                   placeholder="Calle 5 # 10-20"
                 />
               </div>
@@ -199,7 +199,7 @@ export default function OnboardingPage() {
                   type="text" required
                   value={formData.city}
                   onChange={e => set("city", e.target.value)}
-                  className="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-red-500"
+                  className="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-brand-ink"
                   placeholder="Ej: Mocoa"
                 />
               </div>
@@ -214,7 +214,7 @@ export default function OnboardingPage() {
                     type="tel" required
                     value={formData.phone}
                     onChange={e => set("phone", e.target.value)}
-                    className="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-red-500"
+                    className="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-brand-ink"
                     placeholder="3001234567"
                   />
                 </div>
@@ -227,7 +227,7 @@ export default function OnboardingPage() {
                     type="email" required
                     value={formData.email}
                     onChange={e => set("email", e.target.value)}
-                    className="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-red-500"
+                    className="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-brand-ink"
                     placeholder="contacto@migym.com"
                   />
                 </div>
@@ -245,7 +245,7 @@ export default function OnboardingPage() {
                   type="button"
                   disabled={!formData.address.trim() || !formData.phone.trim() || !formData.email.trim() || !formData.city.trim()}
                   onClick={() => setStep(3)}
-                  className="flex-1 bg-red-500 hover:bg-red-600 disabled:bg-gray-700 disabled:cursor-not-allowed text-white px-6 py-3 rounded-lg font-medium transition-colors"
+                  className="flex-1 bg-brand hover:bg-brand-hover disabled:bg-gray-700 disabled:cursor-not-allowed text-white px-6 py-3 rounded-lg font-medium transition-colors"
                 >
                   Continuar
                 </button>
@@ -276,9 +276,9 @@ export default function OnboardingPage() {
                   <button
                     type="button"
                     onClick={() => set("acceptsEpayco", !formData.acceptsEpayco)}
-                    className={`w-12 h-6 rounded-full transition-colors relative ${formData.acceptsEpayco ? "bg-red-500" : "bg-gray-700"}`}
+                    className={`w-12 h-6 rounded-full transition-colors relative ${formData.acceptsEpayco ? "bg-brand-ink" : "bg-gray-700"}`}
                   >
-                    <span className={`absolute top-1 w-4 h-4 bg-white rounded-full transition-all ${formData.acceptsEpayco ? "left-7" : "left-1"}`} />
+                    <span className={`absolute top-1 w-4 h-4 rounded-full transition-all ${formData.acceptsEpayco ? "left-7 bg-brand" : "left-1 bg-white"}`} />
                   </button>
                 </div>
 
@@ -294,7 +294,7 @@ export default function OnboardingPage() {
                         type="text"
                         value={formData.epaycoPublicKey}
                         onChange={e => set("epaycoPublicKey", e.target.value)}
-                        className="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-2.5 text-white text-sm focus:outline-none focus:border-red-500"
+                        className="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-2.5 text-white text-sm focus:outline-none focus:border-brand-ink"
                         placeholder="xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
                       />
                     </div>
@@ -304,7 +304,7 @@ export default function OnboardingPage() {
                         type="password"
                         value={formData.epaycoPrivateKey}
                         onChange={e => set("epaycoPrivateKey", e.target.value)}
-                        className="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-2.5 text-white text-sm focus:outline-none focus:border-red-500"
+                        className="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-2.5 text-white text-sm focus:outline-none focus:border-brand-ink"
                         placeholder="••••••••••••••••••••••••••••••••"
                       />
                     </div>
@@ -325,9 +325,9 @@ export default function OnboardingPage() {
                   <button
                     type="button"
                     onClick={() => set("acceptsNequi", !formData.acceptsNequi)}
-                    className={`w-12 h-6 rounded-full transition-colors relative ${formData.acceptsNequi ? "bg-red-500" : "bg-gray-700"}`}
+                    className={`w-12 h-6 rounded-full transition-colors relative ${formData.acceptsNequi ? "bg-brand-ink" : "bg-gray-700"}`}
                   >
-                    <span className={`absolute top-1 w-4 h-4 bg-white rounded-full transition-all ${formData.acceptsNequi ? "left-7" : "left-1"}`} />
+                    <span className={`absolute top-1 w-4 h-4 rounded-full transition-all ${formData.acceptsNequi ? "left-7 bg-brand" : "left-1 bg-white"}`} />
                   </button>
                 </div>
 
@@ -338,7 +338,7 @@ export default function OnboardingPage() {
                       type="tel"
                       value={formData.nequiNumber}
                       onChange={e => set("nequiNumber", e.target.value)}
-                      className="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-2.5 text-white text-sm focus:outline-none focus:border-red-500"
+                      className="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-2.5 text-white text-sm focus:outline-none focus:border-brand-ink"
                       placeholder="3001234567"
                     />
                     <p className="text-gray-500 text-xs mt-1">
@@ -364,7 +364,7 @@ export default function OnboardingPage() {
                   type="button"
                   onClick={handleFinish}
                   disabled={saving}
-                  className="flex-1 bg-red-500 hover:bg-red-600 disabled:opacity-50 disabled:cursor-not-allowed text-white px-6 py-3 rounded-lg font-medium transition-colors flex items-center justify-center gap-2"
+                  className="flex-1 bg-brand hover:bg-brand-hover disabled:opacity-50 disabled:cursor-not-allowed text-white px-6 py-3 rounded-lg font-medium transition-colors flex items-center justify-center gap-2"
                 >
                   {saving ? (
                     <><span className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />Guardando...</>
@@ -383,7 +383,7 @@ export default function OnboardingPage() {
 
         {/* Features preview */}
         <div className="bg-gray-900/50 border border-gray-800 rounded-xl p-6">
-          <h3 className="text-white font-semibold mb-3 text-sm">Tu prueba gratuita de 7 días incluye:</h3>
+          <h3 className="text-white font-semibold mb-3 text-sm">Tu prueba gratuita de 14 días incluye:</h3>
           <div className="grid grid-cols-2 gap-2">
             {[
               "Miembros ilimitados",

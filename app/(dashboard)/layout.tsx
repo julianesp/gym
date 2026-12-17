@@ -113,9 +113,9 @@ export default async function DashboardLayout({
     return {
       icon: Shield,
       label: "PROPIETARIO",
-      color: "text-red-500",
-      bgColor: "bg-red-500/10",
-      borderColor: "border-red-500/30"
+      color: "text-brand-ink",
+      bgColor: "bg-white/5",
+      borderColor: "border-brand-ink/30"
     };
   };
 
@@ -141,7 +141,7 @@ export default async function DashboardLayout({
           </p>
           <Link
             href="/suscripcion"
-            className="inline-flex items-center justify-center gap-2 w-full bg-red-500 hover:bg-red-600 text-white font-semibold px-6 py-3 rounded-lg transition-colors"
+            className="inline-flex items-center justify-center gap-2 w-full bg-brand hover:bg-brand-hover text-white font-semibold px-6 py-3 rounded-lg transition-colors"
           >
             <CreditCard className="w-5 h-5" />
             Activar suscripción
@@ -157,10 +157,12 @@ export default async function DashboardLayout({
   return (
     <div className="min-h-screen bg-black">
       {/* Sidebar */}
-      <aside className="fixed left-0 top-0 h-full w-64 bg-gray-900 border-r border-gray-800">
+      <aside className="stone fixed left-0 top-0 h-full w-64 border-r border-black/40">
         <div className="p-6">
           <div className="flex items-center gap-2 mb-8">
-            <Dumbbell className="w-8 h-8 text-red-500" />
+            <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-white/10 ring-1 ring-white/15">
+              <Dumbbell className="w-5 h-5 text-white" />
+            </span>
             <h1 className="text-2xl font-bold text-white">GymSaaS</h1>
           </div>
 
@@ -177,7 +179,7 @@ export default async function DashboardLayout({
               <Link
                 key={item.href}
                 href={item.href}
-                className="flex items-center gap-3 px-4 py-3 text-gray-400 hover:text-white hover:bg-gray-800 rounded-lg transition-colors"
+                className="flex items-center gap-3 px-4 py-3 text-zinc-300 hover:text-white hover:bg-white/10 rounded-lg transition-colors"
               >
                 <item.icon className="w-5 h-5" />
                 <span>{item.label}</span>
@@ -264,7 +266,7 @@ export default async function DashboardLayout({
             </div>
             <Link
               href="/suscripcion"
-              className="flex-shrink-0 bg-red-500 hover:bg-red-600 text-white text-xs font-semibold px-4 py-1.5 rounded-lg transition-colors"
+              className="flex-shrink-0 bg-brand hover:bg-brand-hover text-white text-xs font-semibold px-4 py-1.5 rounded-lg transition-colors"
             >
               Activar plan
             </Link>

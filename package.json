@@ -15,7 +15,13 @@
     "db:migrate": "wrangler d1 execute gym-saas-db --file=d1-schema.sql",
     "db:migrate:local": "wrangler d1 execute gym-saas-db --local --file=d1-schema.sql",
     "db:migrate:status": "wrangler d1 execute gym-saas-db --remote --file=migrations/001_gym_status.sql",
-    "db:migrate:status:local": "wrangler d1 execute gym-saas-db --local --file=migrations/001_gym_status.sql"
+    "db:migrate:status:local": "wrangler d1 execute gym-saas-db --local --file=migrations/001_gym_status.sql",
+    "db:migrate:nequi-qr": "wrangler d1 execute gym-saas-db --remote --file=migrations/002_nequi_qr.sql",
+    "db:migrate:nequi-qr:local": "wrangler d1 execute gym-saas-db --local --file=migrations/002_nequi_qr.sql",
+    "db:migrate:ticket-payment": "wrangler d1 execute gym-saas-db --remote --file=migrations/003_ticket_payment_method.sql",
+    "db:migrate:ticket-payment:local": "wrangler d1 execute gym-saas-db --local --file=migrations/003_ticket_payment_method.sql",
+    "db:migrate:sync": "wrangler d1 execute gym-saas-db --remote --file=migrations/004_sync_produccion.sql",
+    "db:migrate:sync:local": "wrangler d1 execute gym-saas-db --local --file=migrations/004_sync_produccion.sql"
   },
   "dependencies": {
     "@clerk/nextjs": "^6.39.3",

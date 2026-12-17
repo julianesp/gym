@@ -151,7 +151,7 @@ export default function RevenuePage() {
             onClick={() => setSelectedPeriod("daily")}
             className={`px-4 py-2 rounded-md font-medium transition-colors ${
               selectedPeriod === "daily"
-                ? "bg-red-500 text-white"
+                ? "bg-brand text-white"
                 : "text-gray-400 hover:text-white"
             }`}
           >
@@ -161,7 +161,7 @@ export default function RevenuePage() {
             onClick={() => setSelectedPeriod("monthly")}
             className={`px-4 py-2 rounded-md font-medium transition-colors ${
               selectedPeriod === "monthly"
-                ? "bg-red-500 text-white"
+                ? "bg-brand text-white"
                 : "text-gray-400 hover:text-white"
             }`}
           >
@@ -179,7 +179,7 @@ export default function RevenuePage() {
               type="date"
               value={selectedDate}
               onChange={(e) => setSelectedDate(e.target.value)}
-              className="bg-gray-800 border border-gray-700 text-white px-4 py-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500"
+              className="bg-gray-800 border border-gray-700 text-white px-4 py-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-ink"
             />
           </div>
         </div>
@@ -245,8 +245,8 @@ export default function RevenuePage() {
         {/* Total Attendances */}
         <div className="bg-gray-900 border border-gray-800 rounded-xl p-6">
           <div className="flex items-center justify-between mb-4">
-            <div className="bg-orange-500/10 p-3 rounded-lg">
-              <Users className="w-6 h-6 text-orange-500" />
+            <div className="bg-white/5 p-3 rounded-lg">
+              <Users className="w-6 h-6 text-brand-ink" />
             </div>
             {currentStats.comparison.attendances >= 0 ? (
               <div className="flex items-center gap-1 text-green-500 text-sm">
@@ -291,7 +291,7 @@ export default function RevenuePage() {
                     </div>
                     <div className="w-full bg-gray-800 rounded-full h-2">
                       <div
-                        className="bg-gradient-to-r from-red-500 to-orange-500 h-2 rounded-full transition-all"
+                        className="bg-gradient-to-r from-brand to-neutral-500 h-2 rounded-full transition-all"
                         style={{ width: `${percentage}%` }}
                       />
                     </div>
@@ -313,7 +313,7 @@ export default function RevenuePage() {
                     </div>
                     <div className="w-full bg-gray-800 rounded-full h-2">
                       <div
-                        className="bg-gradient-to-r from-red-500 to-orange-500 h-2 rounded-full transition-all"
+                        className="bg-gradient-to-r from-brand to-neutral-500 h-2 rounded-full transition-all"
                         style={{ width: `${percentage}%` }}
                       />
                     </div>
@@ -391,7 +391,7 @@ export default function RevenuePage() {
           </div>
           <button
             onClick={() => setShowModal(true)}
-            className="flex items-center gap-2 bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-lg font-medium transition-colors"
+            className="flex items-center gap-2 bg-brand hover:bg-brand-hover text-white px-4 py-2 rounded-lg font-medium transition-colors"
           >
             <Plus className="w-4 h-4" />
             Registrar Pago
@@ -480,7 +480,7 @@ export default function RevenuePage() {
                     placeholder="Ej: Carlos Méndez"
                     value={formName}
                     onChange={(e) => setFormName(e.target.value)}
-                    className="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-red-500"
+                    className="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-brand-ink"
                   />
                 </div>
                 <div>
@@ -492,7 +492,7 @@ export default function RevenuePage() {
                       placeholder="300"
                       value={formAmount}
                       onChange={(e) => setFormAmount(e.target.value)}
-                      className="w-full bg-gray-800 border border-gray-700 rounded-lg pl-8 pr-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-red-500"
+                      className="w-full bg-gray-800 border border-gray-700 rounded-lg pl-8 pr-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-brand-ink"
                     />
                   </div>
                 </div>
@@ -503,7 +503,7 @@ export default function RevenuePage() {
                     placeholder="Ej: Invitado de Juan Pérez"
                     value={formNote}
                     onChange={(e) => setFormNote(e.target.value)}
-                    className="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-red-500"
+                    className="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-brand-ink"
                   />
                 </div>
                 <div className="flex gap-3 pt-2">
@@ -516,7 +516,7 @@ export default function RevenuePage() {
                   <button
                     onClick={handleRegisterSession}
                     disabled={!formName.trim() || !formAmount}
-                    className="flex-1 bg-red-500 hover:bg-red-600 disabled:opacity-40 disabled:cursor-not-allowed text-white px-4 py-3 rounded-lg font-medium transition-colors"
+                    className="flex-1 bg-brand hover:bg-brand-hover disabled:opacity-40 disabled:cursor-not-allowed text-white px-4 py-3 rounded-lg font-medium transition-colors"
                   >
                     Registrar Pago
                   </button>

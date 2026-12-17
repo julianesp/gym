@@ -1,7 +1,35 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { Lightbulb, Mail, Eye, Trash2, CreditCard, Info } from "lucide-react";
+import { Lightbulb, Mail, Eye, Trash2, CreditCard, Info, QrCode, Upload } from "lucide-react";
+
+// Redimensiona la imagen del QR en el navegador (máx. 600px) y la devuelve como
+// data URL. Así se guarda liviana en D1 sin depender de un servicio de archivos.
+async function resizeQrImage(file: File): Promise<string> {
+  const url = URL.createObjectURL(file);
+  try {
+    const img = await new Promise<HTMLImageElement>((resolve, reject) => {
+      const el = new Image();
+      el.onload = () => resolve(el);
+      el.onerror = () => reject(new Error("No se pudo leer la imagen"));
+      el.src = url;
+    });
+    const scale = Math.min(1, 600 / Math.max(img.width, img.height));
+    const canvas = document.createElement("canvas");
+    canvas.width = Math.round(img.width * scale);
+    canvas.height = Math.round(img.height * scale);
+    const ctx = canvas.getContext("2d");
+    if (!ctx) throw new Error("Tu navegador no permite procesar la imagen");
+    ctx.fillStyle = "#ffffff"; // fondo blanco para PNG con transparencia
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+    // PNG mantiene nítidos los bordes del QR; si pesa mucho (foto), JPEG.
+    const png = canvas.toDataURL("image/png");
+    return png.length <= 300_000 ? png : canvas.toDataURL("image/jpeg", 0.9);
+  } finally {
+    URL.revokeObjectURL(url);
+  }
+}
 
 interface Suggestion {
   id: string;
@@ -55,6 +83,11 @@ export default function SettingsPage() {
     acceptsNequi: false,
     nequiNumber: "",
   });
+  // QR de Nequi: lo guardado en BD, y si el dueño lo cambió en esta sesión.
+  const [nequiQr, setNequiQr] = useState<string | null>(null);
+  const [nequiQrChanged, setNequiQrChanged] = useState(false);
+  const [qrError, setQrError] = useState<string | null>(null);
+  const [hasPrivateKey, setHasPrivateKey] = useState(false);
   const [savingPayments, setSavingPayments] = useState(false);
   const [paymentMsg, setPaymentMsg] = useState<{ type: "ok" | "err"; text: string } | null>(null);
 
@@ -63,7 +96,7 @@ export default function SettingsPage() {
 
   useEffect(() => {
     fetch("/api/gym/payment-config")
-      .then(r => r.json() as Promise<{ config?: { epayco_public_key?: string; nequi_number?: string; accepts_nequi?: number; accepts_epayco?: number } | null }>)
+      .then(r => r.json() as Promise<{ config?: { epayco_public_key?: string; nequi_number?: string; nequi_qr?: string | null; accepts_nequi?: number; accepts_epayco?: number; has_epayco_private_key?: number } | null }>)
       .then((data) => {
         if (data.config) {
           setPaymentForm(prev => ({
@@ -73,6 +106,8 @@ export default function SettingsPage() {
             acceptsNequi: !!data.config?.accepts_nequi,
             nequiNumber: data.config?.nequi_number ?? "",
           }));
+          setNequiQr(data.config.nequi_qr ?? null);
+          setHasPrivateKey(!!data.config.has_epayco_private_key);
         }
       })
       .catch(() => {});
@@ -85,10 +120,19 @@ export default function SettingsPage() {
       const res = await fetch("/api/gym/payment-config", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(paymentForm),
+        body: JSON.stringify({
+          ...paymentForm,
+          // Solo se envía si cambió: así no se reescribe la imagen en cada guardado.
+          ...(nequiQrChanged ? { nequiQr } : {}),
+        }),
       });
       const data = await res.json() as { error?: string };
       if (!res.ok) throw new Error(data.error ?? "Error al guardar");
+      setNequiQrChanged(false);
+      if (paymentForm.epaycoPrivateKey) {
+        setHasPrivateKey(true);
+        setP("epaycoPrivateKey", "");
+      }
       setPaymentMsg({ type: "ok", text: "Configuración guardada correctamente." });
     } catch (err) {
       setPaymentMsg({ type: "err", text: err instanceof Error ? err.message : "Error desconocido" });
@@ -96,6 +140,27 @@ export default function SettingsPage() {
       setSavingPayments(false);
     }
   };
+  const handleQrFile = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    e.target.value = ""; // permite volver a elegir el mismo archivo
+    if (!file) return;
+    setQrError(null);
+    if (!file.type.startsWith("image/")) {
+      setQrError("El archivo debe ser una imagen (foto o captura del QR).");
+      return;
+    }
+    if (file.size > 10 * 1024 * 1024) {
+      setQrError("La imagen no debe superar 10 MB.");
+      return;
+    }
+    try {
+      setNequiQr(await resizeQrImage(file));
+      setNequiQrChanged(true);
+    } catch (err) {
+      setQrError(err instanceof Error ? err.message : "No se pudo procesar la imagen");
+    }
+  };
+
   const [suggestions] = useState<Suggestion[]>([
     {
       id: "1",
@@ -149,7 +214,7 @@ export default function SettingsPage() {
               onClick={() => setActiveTab(tab)}
               className={`pb-4 font-medium transition-colors flex items-center gap-2 ${
                 activeTab === tab
-                  ? "text-red-500 border-b-2 border-red-500"
+                  ? "text-white border-b-2 border-brand-ink"
                   : "text-gray-400 hover:text-white"
               }`}
             >
@@ -159,7 +224,7 @@ export default function SettingsPage() {
                 <>
                   Buzón de Sugerencias
                   {unreadSuggestions > 0 && (
-                    <span className="bg-red-500 text-white text-xs px-2 py-1 rounded-full">
+                    <span className="bg-brand text-white text-xs px-2 py-1 rounded-full">
                       {unreadSuggestions}
                     </span>
                   )}
@@ -182,7 +247,7 @@ export default function SettingsPage() {
                   type="text"
                   value={gymForm.name}
                   onChange={e => setGymForm(p => ({ ...p, name: e.target.value }))}
-                  className="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-red-500"
+                  className="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-brand-ink"
                   placeholder="Mi Gimnasio"
                 />
               </div>
@@ -193,7 +258,7 @@ export default function SettingsPage() {
                   type="text"
                   value={gymForm.address}
                   onChange={e => setGymForm(p => ({ ...p, address: e.target.value }))}
-                  className="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-red-500"
+                  className="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-brand-ink"
                   placeholder="Calle Principal 123"
                 />
               </div>
@@ -204,7 +269,7 @@ export default function SettingsPage() {
                   type="text"
                   value={gymForm.city}
                   onChange={e => setGymForm(p => ({ ...p, city: e.target.value }))}
-                  className="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-red-500"
+                  className="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-brand-ink"
                   placeholder="Ej: Mocoa"
                 />
               </div>
@@ -216,7 +281,7 @@ export default function SettingsPage() {
                     type="tel"
                     value={gymForm.phone}
                     onChange={e => setGymForm(p => ({ ...p, phone: e.target.value }))}
-                    className="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-red-500"
+                    className="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-brand-ink"
                     placeholder="3001234567"
                   />
                 </div>
@@ -226,7 +291,7 @@ export default function SettingsPage() {
                     type="email"
                     value={gymForm.email}
                     onChange={e => setGymForm(p => ({ ...p, email: e.target.value }))}
-                    className="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-red-500"
+                    className="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-brand-ink"
                     placeholder="contacto@gimnasio.com"
                   />
                 </div>
@@ -238,7 +303,7 @@ export default function SettingsPage() {
                   rows={4}
                   value={gymForm.description}
                   onChange={e => setGymForm(p => ({ ...p, description: e.target.value }))}
-                  className="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-red-500"
+                  className="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-brand-ink"
                   placeholder="Describe tu gimnasio..."
                 />
               </div>
@@ -252,7 +317,7 @@ export default function SettingsPage() {
               <button
                 type="submit"
                 disabled={savingGym}
-                className="bg-red-500 hover:bg-red-600 disabled:opacity-50 disabled:cursor-not-allowed text-white px-6 py-3 rounded-lg font-medium transition-colors"
+                className="bg-brand hover:bg-brand-hover disabled:opacity-50 disabled:cursor-not-allowed text-white px-6 py-3 rounded-lg font-medium transition-colors"
               >
                 {savingGym ? "Guardando..." : "Guardar Cambios"}
               </button>
@@ -281,9 +346,9 @@ export default function SettingsPage() {
               <button
                 type="button"
                 onClick={() => setP("acceptsEpayco", !paymentForm.acceptsEpayco)}
-                className={`w-12 h-6 rounded-full transition-colors relative ${paymentForm.acceptsEpayco ? "bg-red-500" : "bg-gray-700"}`}
+                className={`w-12 h-6 rounded-full transition-colors relative ${paymentForm.acceptsEpayco ? "bg-brand-ink" : "bg-gray-700"}`}
               >
-                <span className={`absolute top-1 w-4 h-4 bg-white rounded-full transition-all ${paymentForm.acceptsEpayco ? "left-7" : "left-1"}`} />
+                <span className={`absolute top-1 w-4 h-4 rounded-full transition-all ${paymentForm.acceptsEpayco ? "left-7 bg-brand" : "left-1 bg-white"}`} />
               </button>
             </div>
             {paymentForm.acceptsEpayco && (
@@ -298,7 +363,7 @@ export default function SettingsPage() {
                     type="text"
                     value={paymentForm.epaycoPublicKey}
                     onChange={e => setP("epaycoPublicKey", e.target.value)}
-                    className="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-2.5 text-white text-sm focus:outline-none focus:border-red-500"
+                    className="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-2.5 text-white text-sm focus:outline-none focus:border-brand-ink"
                     placeholder="xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
                   />
                 </div>
@@ -308,8 +373,8 @@ export default function SettingsPage() {
                     type="password"
                     value={paymentForm.epaycoPrivateKey}
                     onChange={e => setP("epaycoPrivateKey", e.target.value)}
-                    className="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-2.5 text-white text-sm focus:outline-none focus:border-red-500"
-                    placeholder="••••••••••••••••••••••••••••••••"
+                    className="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-2.5 text-white text-sm focus:outline-none focus:border-brand-ink"
+                    placeholder={hasPrivateKey ? "Guardada — escribe una nueva solo para cambiarla" : "••••••••••••••••••••••••••••••••"}
                   />
                 </div>
               </div>
@@ -329,9 +394,9 @@ export default function SettingsPage() {
               <button
                 type="button"
                 onClick={() => setP("acceptsNequi", !paymentForm.acceptsNequi)}
-                className={`w-12 h-6 rounded-full transition-colors relative ${paymentForm.acceptsNequi ? "bg-red-500" : "bg-gray-700"}`}
+                className={`w-12 h-6 rounded-full transition-colors relative ${paymentForm.acceptsNequi ? "bg-brand-ink" : "bg-gray-700"}`}
               >
-                <span className={`absolute top-1 w-4 h-4 bg-white rounded-full transition-all ${paymentForm.acceptsNequi ? "left-7" : "left-1"}`} />
+                <span className={`absolute top-1 w-4 h-4 rounded-full transition-all ${paymentForm.acceptsNequi ? "left-7 bg-brand" : "left-1 bg-white"}`} />
               </button>
             </div>
             {paymentForm.acceptsNequi && (
@@ -341,10 +406,51 @@ export default function SettingsPage() {
                   type="tel"
                   value={paymentForm.nequiNumber}
                   onChange={e => setP("nequiNumber", e.target.value)}
-                  className="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-2.5 text-white text-sm focus:outline-none focus:border-red-500"
+                  className="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-2.5 text-white text-sm focus:outline-none focus:border-brand-ink"
                   placeholder="3001234567"
                 />
                 <p className="text-gray-500 text-xs mt-1">Los miembros verán este número para hacer la transferencia.</p>
+
+                <div className="mt-5">
+                  <label className="block text-sm text-gray-400 mb-2">Código QR de Nequi (opcional)</label>
+                  <div className="flex flex-col sm:flex-row gap-4 sm:items-center">
+                    <div className="w-36 h-36 shrink-0 rounded-lg border border-gray-700 bg-gray-800 flex items-center justify-center overflow-hidden">
+                      {nequiQr ? (
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img src={nequiQr} alt="QR de Nequi del gimnasio" className="w-full h-full object-contain bg-white" />
+                      ) : (
+                        <QrCode className="w-10 h-10 text-gray-600" />
+                      )}
+                    </div>
+                    <div className="space-y-2">
+                      <p className="text-gray-500 text-xs max-w-xs">
+                        En la app de Nequi ve a <span className="text-gray-300">Recibir → Código QR</span>, descárgalo o tómale captura y súbelo aquí.
+                        Tus miembros podrán escanearlo para pagarte.
+                      </p>
+                      <div className="flex flex-wrap gap-2">
+                        <label className="inline-flex items-center gap-2 cursor-pointer bg-gray-800 hover:bg-gray-700 border border-gray-700 text-white text-sm px-3 py-2 rounded-lg transition-colors">
+                          <Upload className="w-4 h-4" />
+                          {nequiQr ? "Cambiar imagen" : "Subir imagen"}
+                          <input type="file" accept="image/png,image/jpeg,image/webp" className="sr-only" onChange={handleQrFile} />
+                        </label>
+                        {nequiQr && (
+                          <button
+                            type="button"
+                            onClick={() => { setNequiQr(null); setNequiQrChanged(true); }}
+                            className="inline-flex items-center gap-2 text-sm px-3 py-2 rounded-lg text-red-400 hover:bg-red-500/10 transition-colors"
+                          >
+                            <Trash2 className="w-4 h-4" />
+                            Quitar
+                          </button>
+                        )}
+                      </div>
+                      {qrError && <p className="text-red-400 text-xs">{qrError}</p>}
+                      {nequiQrChanged && !qrError && (
+                        <p className="text-amber-400 text-xs">Recuerda guardar la configuración para aplicar el cambio.</p>
+                      )}
+                    </div>
+                  </div>
+                </div>
               </div>
             )}
           </div>
@@ -361,7 +467,7 @@ export default function SettingsPage() {
             type="button"
             onClick={handleSavePayments}
             disabled={savingPayments}
-            className="bg-red-500 hover:bg-red-600 disabled:opacity-50 disabled:cursor-not-allowed text-white px-6 py-3 rounded-lg font-medium transition-colors"
+            className="bg-brand hover:bg-brand-hover disabled:opacity-50 disabled:cursor-not-allowed text-white px-6 py-3 rounded-lg font-medium transition-colors"
           >
             {savingPayments ? "Guardando..." : "Guardar configuración"}
           </button>

@@ -87,7 +87,7 @@ export default function TicketsPage() {
         </div>
         <button
           onClick={openCreate}
-          className="flex items-center gap-2 bg-red-500 hover:bg-red-600 text-white px-6 py-3 rounded-lg font-medium transition-colors"
+          className="flex items-center gap-2 bg-brand hover:bg-brand-hover text-white px-6 py-3 rounded-lg font-medium transition-colors"
         >
           <Plus className="w-5 h-5" />
           Nueva Tiquetera
@@ -103,7 +103,7 @@ export default function TicketsPage() {
           {packages.map((pkg) => (
             <div
               key={pkg.id}
-              className="bg-gray-900 border border-gray-800 rounded-xl p-6 hover:border-red-500/50 transition-all"
+              className="bg-gray-900 border border-gray-800 rounded-xl p-6 hover:border-brand-ink/40 transition-all"
             >
               <div className="flex items-start justify-between mb-4">
                 <div>
@@ -169,7 +169,7 @@ export default function TicketsPage() {
                   required
                   value={form.name}
                   onChange={e => setForm(f => ({ ...f, name: e.target.value }))}
-                  className="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-2 text-white focus:outline-none focus:border-red-500"
+                  className="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-2 text-white focus:outline-none focus:border-brand-ink"
                   placeholder="Ej: Paquete Básico"
                 />
               </div>
@@ -182,7 +182,7 @@ export default function TicketsPage() {
                   required
                   value={form.total_sessions}
                   onChange={e => setForm(f => ({ ...f, total_sessions: Number(e.target.value) }))}
-                  className="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-2 text-white focus:outline-none focus:border-red-500"
+                  className="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-2 text-white focus:outline-none focus:border-brand-ink"
                 />
               </div>
 
@@ -194,7 +194,7 @@ export default function TicketsPage() {
                   required
                   value={form.validity_days}
                   onChange={e => setForm(f => ({ ...f, validity_days: Number(e.target.value) }))}
-                  className="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-2 text-white focus:outline-none focus:border-red-500"
+                  className="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-2 text-white focus:outline-none focus:border-brand-ink"
                 />
               </div>
 
@@ -207,7 +207,7 @@ export default function TicketsPage() {
                   required
                   value={form.price}
                   onChange={e => setForm(f => ({ ...f, price: Number(e.target.value) }))}
-                  className="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-2 text-white focus:outline-none focus:border-red-500"
+                  className="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-2 text-white focus:outline-none focus:border-brand-ink"
                 />
               </div>
 
@@ -228,7 +228,7 @@ export default function TicketsPage() {
                 <button
                   type="submit"
                   disabled={saving}
-                  className="flex-1 bg-red-500 hover:bg-red-600 disabled:opacity-50 text-white px-4 py-2 rounded-lg font-medium transition-colors"
+                  className="flex-1 bg-brand hover:bg-brand-hover disabled:opacity-50 text-white px-4 py-2 rounded-lg font-medium transition-colors"
                 >
                   {saving ? "Guardando..." : editingPackage ? "Guardar" : "Crear"}
                 </button>

@@ -12,7 +12,7 @@ CREATE TABLE IF NOT EXISTS gyms (
     city TEXT,
     logo_url TEXT,
     status TEXT NOT NULL DEFAULT 'active', -- 'active' | 'suspended'
-    trial_ends_at TEXT DEFAULT (datetime('now', '+7 days')),
+    trial_ends_at TEXT DEFAULT (datetime('now', '+14 days')),
     created_at TEXT DEFAULT (datetime('now')),
     updated_at TEXT DEFAULT (datetime('now'))
 );
@@ -80,6 +80,7 @@ CREATE TABLE IF NOT EXISTS member_tickets (
     status TEXT DEFAULT 'active',
     payment_status TEXT DEFAULT 'pending',
     payment_amount REAL,
+    payment_method TEXT,
     created_at TEXT DEFAULT (datetime('now')),
     updated_at TEXT DEFAULT (datetime('now'))
 );
@@ -201,6 +202,7 @@ CREATE TABLE IF NOT EXISTS gym_payment_config (
     epayco_public_key TEXT,
     epayco_private_key TEXT,
     nequi_number TEXT,
+    nequi_qr TEXT,
     accepts_epayco INTEGER DEFAULT 0,
     accepts_nequi INTEGER DEFAULT 0,
     created_at TEXT DEFAULT (datetime('now')),
@@ -216,6 +218,7 @@ CREATE INDEX IF NOT EXISTS idx_member_tickets_expiration ON member_tickets(expir
 CREATE INDEX IF NOT EXISTS idx_attendances_member_id ON attendances(member_id);
 CREATE INDEX IF NOT EXISTS idx_attendances_gym_id ON attendances(gym_id);
 CREATE INDEX IF NOT EXISTS idx_attendances_check_in ON attendances(check_in_time);
+CREATE INDEX IF NOT EXISTS idx_attendances_gym_check_in ON attendances(gym_id, check_in_time);
 CREATE INDEX IF NOT EXISTS idx_daily_revenue_gym_date ON daily_revenue(gym_id, date);
 CREATE INDEX IF NOT EXISTS idx_monthly_revenue_gym_period ON monthly_revenue(gym_id, year, month);
 CREATE INDEX IF NOT EXISTS idx_notifications_recipient ON notifications(recipient_id, is_read);

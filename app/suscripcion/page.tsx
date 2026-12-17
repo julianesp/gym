@@ -100,8 +100,8 @@ export default function SuscripcionPage() {
         {/* Header */}
         <div className="text-center mb-8">
           <div className="flex justify-center mb-4">
-            <div className="bg-red-500/10 p-4 rounded-full">
-              <Dumbbell className="w-10 h-10 text-red-500" />
+            <div className="bg-white/5 p-4 rounded-full">
+              <Dumbbell className="w-10 h-10 text-brand-ink" />
             </div>
           </div>
           <h1 className="text-3xl font-bold text-white mb-2">Activa tu suscripción</h1>
@@ -109,14 +109,14 @@ export default function SuscripcionPage() {
         </div>
 
         {/* Plan card */}
-        <div className="bg-gray-900 border border-red-500/40 rounded-xl p-6 mb-6">
+        <div className="bg-gray-900 border border-brand-ink/30 rounded-xl p-6 mb-6">
           <div className="flex items-center justify-between mb-4">
             <div>
               <h2 className="text-white font-bold text-xl">Plan GymSaaS</h2>
               <p className="text-gray-400 text-sm">Acceso completo a todas las funcionalidades</p>
             </div>
             <div className="text-right">
-              <p className="text-3xl font-bold text-white">$39.900</p>
+              <p className="text-3xl font-bold text-white">$79.900</p>
               <p className="text-gray-500 text-sm">COP / mes</p>
             </div>
           </div>
@@ -144,7 +144,7 @@ export default function SuscripcionPage() {
           <div>
             <label className="block text-sm text-gray-400 mb-1">Nombre del gimnasio *</label>
             <input required value={form.gymName} onChange={e => setForm(f => ({ ...f, gymName: e.target.value }))}
-              className="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-2 text-white focus:outline-none focus:border-red-500"
+              className="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-2 text-white focus:outline-none focus:border-brand-ink"
               placeholder="Ej: FitZone Gym" />
           </div>
 
@@ -152,7 +152,7 @@ export default function SuscripcionPage() {
             <div>
               <label className="block text-sm text-gray-400 mb-1">Tipo de doc. *</label>
               <select value={form.typeDoc} onChange={e => setForm(f => ({ ...f, typeDoc: e.target.value }))}
-                className="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-2 text-white focus:outline-none focus:border-red-500">
+                className="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-2 text-white focus:outline-none focus:border-brand-ink">
                 <option value="CC">CC</option>
                 <option value="NIT">NIT</option>
                 <option value="CE">CE</option>
@@ -161,7 +161,7 @@ export default function SuscripcionPage() {
             <div>
               <label className="block text-sm text-gray-400 mb-1">Número de doc. *</label>
               <input required value={form.numberDoc} onChange={e => setForm(f => ({ ...f, numberDoc: e.target.value }))}
-                className="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-2 text-white focus:outline-none focus:border-red-500"
+                className="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-2 text-white focus:outline-none focus:border-brand-ink"
                 placeholder="1234567890" />
             </div>
           </div>
@@ -169,14 +169,14 @@ export default function SuscripcionPage() {
           <div>
             <label className="block text-sm text-gray-400 mb-1">Teléfono *</label>
             <input required type="tel" value={form.phone} onChange={e => setForm(f => ({ ...f, phone: e.target.value }))}
-              className="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-2 text-white focus:outline-none focus:border-red-500"
+              className="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-2 text-white focus:outline-none focus:border-brand-ink"
               placeholder="3001234567" />
           </div>
 
           <div>
             <label className="block text-sm text-gray-400 mb-1">Dirección *</label>
             <input required value={form.address} onChange={e => setForm(f => ({ ...f, address: e.target.value }))}
-              className="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-2 text-white focus:outline-none focus:border-red-500"
+              className="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-2 text-white focus:outline-none focus:border-brand-ink"
               placeholder="Calle 5 # 10-20" />
           </div>
 
@@ -184,13 +184,13 @@ export default function SuscripcionPage() {
             <div>
               <label className="block text-sm text-gray-400 mb-1">Ciudad *</label>
               <input required value={form.city} onChange={e => setForm(f => ({ ...f, city: e.target.value }))}
-                className="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-2 text-white focus:outline-none focus:border-red-500"
+                className="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-2 text-white focus:outline-none focus:border-brand-ink"
                 placeholder="Mocoa" />
             </div>
             <div>
               <label className="block text-sm text-gray-400 mb-1">Departamento *</label>
               <input required value={form.region} onChange={e => setForm(f => ({ ...f, region: e.target.value }))}
-                className="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-2 text-white focus:outline-none focus:border-red-500"
+                className="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-2 text-white focus:outline-none focus:border-brand-ink"
                 placeholder="Putumayo" />
             </div>
           </div>
@@ -200,11 +200,11 @@ export default function SuscripcionPage() {
           )}
 
           <button type="submit" disabled={loading}
-            className="w-full bg-red-500 hover:bg-red-600 disabled:opacity-50 disabled:cursor-not-allowed text-white font-bold py-3 rounded-lg transition-colors flex items-center justify-center gap-2">
+            className="w-full bg-brand hover:bg-brand-hover disabled:opacity-50 disabled:cursor-not-allowed text-white font-bold py-3 rounded-lg transition-colors flex items-center justify-center gap-2">
             {loading ? (
               <><span className="animate-spin w-5 h-5 border-2 border-white border-t-transparent rounded-full" />Procesando...</>
             ) : (
-              <>Pagar $39.900 con ePayco</>
+              <>Pagar $79.900 con ePayco</>
             )}
           </button>
 

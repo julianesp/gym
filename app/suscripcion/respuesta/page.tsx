@@ -18,7 +18,7 @@ function RespuestaContent() {
       <div className="max-w-md w-full text-center">
         <div className="flex justify-center mb-6">
           <div className="bg-gray-900 p-4 rounded-full">
-            <Dumbbell className="w-10 h-10 text-red-500" />
+            <Dumbbell className="w-10 h-10 text-brand-ink" />
           </div>
         </div>
 
@@ -30,7 +30,7 @@ function RespuestaContent() {
               Tu suscripción a GymSaaS está activa. Bienvenido a bordo.
             </p>
             <Link href="/dashboard"
-              className="inline-block bg-red-500 hover:bg-red-600 text-white px-8 py-3 rounded-lg font-semibold transition-colors">
+              className="inline-block bg-brand hover:bg-brand-hover text-white px-8 py-3 rounded-lg font-semibold transition-colors">
               Ir al Dashboard
             </Link>
           </>
@@ -54,7 +54,7 @@ function RespuestaContent() {
               Hubo un problema con tu pago. Puedes intentarlo nuevamente.
             </p>
             <Link href="/suscripcion"
-              className="inline-block bg-red-500 hover:bg-red-600 text-white px-8 py-3 rounded-lg font-semibold transition-colors">
+              className="inline-block bg-brand hover:bg-brand-hover text-white px-8 py-3 rounded-lg font-semibold transition-colors">
               Intentar de nuevo
             </Link>
           </>

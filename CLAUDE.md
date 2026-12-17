@@ -138,11 +138,11 @@ El patrón de carga del script ePayco (`loadEpayco()`) viene del proyecto neurai
 
 ### Modelo de negocio y precios
 
-- **Trial**: 7 días gratis sin tarjeta de crédito al registrarse
-- **Precio**: $39.900 COP/mes por gimnasio (decidido con base en mercado colombiano de pueblos)
+- **Trial**: 14 días gratis sin tarjeta de crédito al registrarse
+- **Precio**: $79.900 COP/mes por gimnasio (decidido con base en mercado colombiano de pueblos)
   - La competencia directa (Gymsoft, ABC Evo, Trainingym) cobra desde $300.000/mes
   - Los gimnasios en pueblos cobran $50.000–$100.000/mes al usuario final
-  - $39.900 representa menos del 1% de ingresos de un gym pequeño de 50 miembros
+  - $79.900 representa menos del 2% de ingresos de un gym pequeño de 50 miembros
 - **Integración de pagos**: pendiente (Stripe o Wompi/PSE para Colombia). Al implementar, el trial debe activarse desde el campo `trial_ends_at` en la tabla `gyms` o similar.
 
 ### Known Incomplete Areas

@@ -54,7 +54,7 @@ export default function GymSuggestionsBox() {
           {!showForm && (
             <button
               onClick={() => setShowForm(true)}
-              className="bg-red-500 hover:bg-red-600 text-white px-6 py-2 rounded-lg font-medium transition-colors"
+              className="bg-brand hover:bg-brand-hover text-white px-6 py-2 rounded-lg font-medium transition-colors"
             >
               Enviar Sugerencia
             </button>
@@ -72,7 +72,7 @@ export default function GymSuggestionsBox() {
               type="text"
               value={formData.subject}
               onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
-              className="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-red-500"
+              className="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-brand-ink"
               placeholder="Ej: Mejorar el área de pesas"
             />
           </div>
@@ -84,7 +84,7 @@ export default function GymSuggestionsBox() {
             <select
               value={formData.category}
               onChange={(e) => setFormData({ ...formData, category: e.target.value })}
-              className="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-red-500"
+              className="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-brand-ink"
             >
               <option value="facilities">Instalaciones</option>
               <option value="classes">Clases</option>
@@ -103,7 +103,7 @@ export default function GymSuggestionsBox() {
               value={formData.message}
               onChange={(e) => setFormData({ ...formData, message: e.target.value })}
               rows={5}
-              className="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-red-500"
+              className="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-brand-ink"
               placeholder="Describe tu sugerencia..."
             />
           </div>
@@ -114,7 +114,7 @@ export default function GymSuggestionsBox() {
               id="anonymous"
               checked={isAnonymous}
               onChange={(e) => setIsAnonymous(e.target.checked)}
-              className="w-4 h-4 bg-gray-800 border-gray-700 rounded focus:ring-red-500"
+              className="w-4 h-4 bg-gray-800 border-gray-700 rounded focus:ring-brand-ink"
             />
             <label htmlFor="anonymous" className="text-sm text-gray-400">
               Enviar de forma anónima
@@ -131,7 +131,7 @@ export default function GymSuggestionsBox() {
             </button>
             <button
               type="submit"
-              className="flex-1 bg-red-500 hover:bg-red-600 text-white px-6 py-3 rounded-lg font-medium transition-colors flex items-center justify-center gap-2"
+              className="flex-1 bg-brand hover:bg-brand-hover text-white px-6 py-3 rounded-lg font-medium transition-colors flex items-center justify-center gap-2"
             >
               <Send className="w-5 h-5" />
               Enviar

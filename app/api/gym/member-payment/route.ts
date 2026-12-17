@@ -19,13 +19,14 @@ export async function GET(request: NextRequest) {
 
   const config = await db
     .prepare(
-      `SELECT epayco_public_key, nequi_number, accepts_epayco, accepts_nequi
+      `SELECT epayco_public_key, nequi_number, nequi_qr, accepts_epayco, accepts_nequi
        FROM gym_payment_config WHERE gym_id = ?`
     )
     .bind(gymId)
     .first<{
       epayco_public_key: string | null;
       nequi_number: string | null;
+      nequi_qr: string | null;
       accepts_epayco: number;
       accepts_nequi: number;
     }>();
@@ -37,6 +38,7 @@ export async function GET(request: NextRequest) {
     config: {
       epaycoPublicKey: config.epayco_public_key,
       nequiNumber: config.nequi_number,
+      nequiQr: config.nequi_qr,
       acceptsEpayco: config.accepts_epayco === 1,
       acceptsNequi: config.accepts_nequi === 1,
     },

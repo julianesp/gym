@@ -113,7 +113,7 @@ export default function GymDetailDrawer({
           <div className="p-6 space-y-6">
             {/* Encabezado */}
             <div className="flex items-center gap-3">
-              <div className="w-14 h-14 bg-gradient-to-br from-red-500 to-orange-500 rounded-xl flex items-center justify-center text-white text-xl font-bold">
+              <div className="w-14 h-14 bg-gradient-to-br from-brand to-neutral-500 rounded-xl flex items-center justify-center text-white text-xl font-bold">
                 {detail.gym.name.charAt(0).toUpperCase()}
               </div>
               <div>

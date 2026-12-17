@@ -80,7 +80,7 @@ export default function ChatPage() {
               )}
 
               <div className="flex items-start gap-3">
-                <div className="w-10 h-10 bg-gradient-to-br from-red-500 to-orange-500 rounded-full flex items-center justify-center text-white font-semibold flex-shrink-0">
+                <div className="w-10 h-10 bg-gradient-to-br from-brand to-neutral-500 rounded-full flex items-center justify-center text-white font-semibold flex-shrink-0">
                   {message.senderImage ? (
                     <img src={message.senderImage} alt={message.senderName} className="w-10 h-10 rounded-full" />
                   ) : (
@@ -150,12 +150,12 @@ export default function ChatPage() {
               value={newMessage}
               onChange={(e) => setNewMessage(e.target.value)}
               placeholder="Escribe un mensaje..."
-              className="flex-1 bg-gray-800 border border-gray-700 rounded-lg px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-red-500"
+              className="flex-1 bg-gray-800 border border-gray-700 rounded-lg px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-brand-ink"
             />
             <button
               type="submit"
               disabled={!newMessage.trim()}
-              className="bg-red-500 hover:bg-red-600 disabled:bg-gray-700 disabled:cursor-not-allowed text-white p-3 rounded-lg transition-colors"
+              className="bg-brand hover:bg-brand-hover disabled:bg-gray-700 disabled:cursor-not-allowed text-white p-3 rounded-lg transition-colors"
             >
               <Send className="w-5 h-5" />
             </button>

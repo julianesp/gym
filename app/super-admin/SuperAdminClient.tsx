@@ -268,7 +268,7 @@ export default function SuperAdminClient() {
                 onClick={() => setFilter(f.key)}
                 className={`px-3 py-1.5 rounded-lg text-sm font-medium transition-colors ${
                   filter === f.key
-                    ? "bg-red-500 text-white"
+                    ? "bg-brand text-white ring-1 ring-brand-ink/40"
                     : "bg-gray-900 border border-gray-800 text-gray-400 hover:text-white"
                 }`}
               >
@@ -322,11 +322,11 @@ export default function SuperAdminClient() {
                             className="flex items-center gap-3 text-left group"
                             title="Ver detalle"
                           >
-                            <div className="w-10 h-10 bg-gradient-to-br from-red-500 to-orange-500 rounded-lg flex items-center justify-center text-white font-semibold">
+                            <div className="w-10 h-10 bg-gradient-to-br from-brand to-neutral-500 rounded-lg flex items-center justify-center text-white font-semibold">
                               {gym.name.charAt(0).toUpperCase()}
                             </div>
                             <div className="flex flex-col">
-                              <span className="text-white font-medium group-hover:text-red-400 transition-colors">
+                              <span className="text-white font-medium group-hover:text-brand-ink transition-colors">
                                 {gym.name}
                               </span>
                               <span className="text-gray-500 text-xs">{gym.email ?? "—"}</span>

@@ -134,7 +134,7 @@ export default function NotificationsPage() {
                       <h3 className="text-white font-semibold mb-1">
                         {notification.title}
                         {!notification.isRead && (
-                          <span className="ml-2 inline-block w-2 h-2 bg-red-500 rounded-full"></span>
+                          <span className="ml-2 inline-block w-2 h-2 bg-brand-ink rounded-full"></span>
                         )}
                       </h3>
                       <p className="text-gray-400 text-sm">

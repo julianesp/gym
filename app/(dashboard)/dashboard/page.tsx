@@ -101,8 +101,8 @@ export default async function DashboardPage() {
       title: "Ingresos del Mes",
       value: `$${stats.ingresosMes.toLocaleString("es-CO")}`,
       icon: DollarSign,
-      color: "text-red-500",
-      bgColor: "bg-red-500/10",
+      color: "text-brand-ink",
+      bgColor: "bg-white/5",
     },
   ];
 
@@ -141,7 +141,7 @@ export default async function DashboardPage() {
             <div className="space-y-4">
               {actividadReciente.map((a, i) => (
                 <div key={i} className="flex items-center gap-4 p-3 bg-gray-800/50 rounded-lg">
-                  <div className="w-2 h-2 bg-red-500 rounded-full flex-shrink-0"></div>
+                  <div className="w-2 h-2 bg-brand-ink rounded-full flex-shrink-0"></div>
                   <div className="flex-1">
                     <p className="text-white text-sm">{a.nombre}</p>
                     <p className="text-gray-400 text-xs">{a.hace}</p>

@@ -8,7 +8,7 @@
     "build": "SUPPRESS_BASELINE_WARNINGS=true next build 2>&1 | grep -v 'baseline-browser-mapping'",
     "start": "next start",
     "lint": "eslint",
-    "pages:build": "pnpm dlx @cloudflare/next-on-pages",
+    "pages:build": "next-on-pages",
     "pages:preview": "pnpm run pages:build && wrangler pages dev --compatibility-flag=nodejs_compat --env-file=.env.local",
     "pages:deploy": "pnpm run pages:build && wrangler pages deploy",
     "db:create": "wrangler d1 create gym-saas-db",

@@ -3,6 +3,8 @@ export const runtime = "edge";
 import { getDB } from "@/lib/db/client";
 import { NextRequest, NextResponse } from "next/server";
 
+const MONTHLY_PRICE_COP = 79900;
+
 /**
  * Webhook server-to-server de ePayco. Se llama cuando una transacción cambia
  * de estado. Verifica la firma y, si el pago fue aceptado, activa (o renueva)
@@ -24,31 +26,48 @@ export async function POST(request: NextRequest) {
   const gymName = String(body.get("x_extra1") ?? "");
 
   const custId = process.env.EPAYCO_CUST_ID;
-  const pKey = process.env.EPAYCO_P_KEY;
+  // Cuenta ePayco compartida con posib.dev. EPAYCO_P_KEY_ALT es opcional: mientras
+  // se confirma cuál P_KEY firma las confirmaciones, se acepta cualquiera de las
+  // dos (ambas son secretas) y el log dice cuál coincidió para dejar solo esa.
+  const pKeys = [
+    ["EPAYCO_P_KEY", process.env.EPAYCO_P_KEY],
+    ["EPAYCO_P_KEY_ALT", process.env.EPAYCO_P_KEY_ALT],
+  ].filter((k): k is [string, string] => !!k[1]);
 
-  if (!custId || !pKey) {
+  if (!custId || pKeys.length === 0) {
     console.error("[ePayco confirmation] faltan EPAYCO_CUST_ID o EPAYCO_P_KEY");
     return NextResponse.json({ error: "Webhook no configurado" }, { status: 500 });
   }
 
   // 1) Validar firma para asegurar que el POST viene de ePayco y no fue alterado.
-  const expected = await sha256(
-    [custId, pKey, refPayco, transactionId, amount, currency].join("^")
-  );
+  let matchedKey: string | null = null;
+  for (const [name, pKey] of pKeys) {
+    const expected = await sha256([custId, pKey, refPayco, transactionId, amount, currency].join("^"));
+    if (signature && signature.toLowerCase() === expected.toLowerCase()) {
+      matchedKey = name;
+      break;
+    }
+  }
 
-  if (!signature || signature.toLowerCase() !== expected.toLowerCase()) {
+  if (!matchedKey) {
     console.warn(`[ePayco confirmation] firma inválida ref=${refPayco}`);
     return NextResponse.json({ error: "Firma inválida" }, { status: 403 });
   }
 
   console.log(
-    `[ePayco confirmation] estado=${estado} ref=${refPayco} gymId=${gymId} gym=${gymName} monto=${amount}`
+    `[ePayco confirmation] estado=${estado} ref=${refPayco} gymId=${gymId} gym=${gymName} monto=${amount} firma=${matchedKey}`
   );
 
   // 2) Solo activamos con pago aceptado. ePayco usa "Aceptada" / estado "1".
   const aceptada = estado === "Aceptada" || estado === "1";
   if (!aceptada) {
     return NextResponse.json({ ok: true, ignored: estado });
+  }
+
+  // 3) El monto debe cubrir la mensualidad (misma cifra que create-session).
+  if (!(parseFloat(amount) >= MONTHLY_PRICE_COP) || currency.toUpperCase() !== "COP") {
+    console.error(`[ePayco confirmation] monto inesperado ref=${refPayco} monto=${amount} ${currency}`);
+    return NextResponse.json({ ok: true, warning: "monto inválido" });
   }
 
   if (!gymId) {

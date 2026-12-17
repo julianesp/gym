@@ -1,0 +1,65 @@
+# Despliega GymSaaS a Cloudflare Pages (proyecto "gym-saas") en cada push a main.
+# El proyecto se creó por subida directa, así que Cloudflare no puede conectarlo
+# a GitHub; este workflow hace lo mismo que `pnpm run pages:deploy`.
+#
+# Requiere en GitHub → Settings → Secrets and variables → Actions:
+#   Secrets:   CLOUDFLARE_API_TOKEN  (permiso "Cloudflare Pages: Edit")
+#              CLOUDFLARE_ACCOUNT_ID
+#   Variables: CLERK_PUBLISHABLE_KEY (pk_test_… o pk_live_…, se incrusta al compilar)
+# Los secretos de ejecución (Clerk, ePayco) y la D1 viven en el proyecto de Pages.
+
+name: Deploy Cloudflare Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: pages-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    env:
+      HAS_CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN != '' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4 # toma la versión de "packageManager" en package.json
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      - name: Lint y tipos
+        run: |
+          pnpm run lint
+          pnpm exec tsc --noEmit
+
+      - name: Build (next-on-pages)
+        run: pnpm run pages:build
+        env:
+          NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY: ${{ vars.CLERK_PUBLISHABLE_KEY }}
+          NEXT_PUBLIC_CLERK_SIGN_IN_URL: /sign-in
+          NEXT_PUBLIC_CLERK_SIGN_UP_URL: /sign-up
+          NEXT_PUBLIC_CLERK_AFTER_SIGN_IN_URL: /dashboard
+          NEXT_PUBLIC_CLERK_AFTER_SIGN_UP_URL: /onboarding
+
+      - name: Aviso si falta el token
+        if: env.HAS_CF_TOKEN != 'true'
+        run: echo "::warning::Falta el secreto CLOUDFLARE_API_TOKEN; se compiló pero no se desplegó."
+
+      - name: Deploy
+        if: env.HAS_CF_TOKEN == 'true'
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy --project-name gym-saas --branch main --commit-hash ${{ github.sha }}

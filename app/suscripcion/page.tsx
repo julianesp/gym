@@ -3,18 +3,7 @@
 import { useState, useEffect } from "react";
 import { useUser } from "@clerk/nextjs";
 import { Dumbbell, Check, Shield, Clock } from "lucide-react";
-
-declare global {
-  interface Window {
-    ePayco?: {
-      checkout: {
-        configure: (opts: { key: string; test: boolean }) => {
-          open: (data: Record<string, unknown>) => void;
-        };
-      };
-    };
-  }
-}
+import { loadEpayco, openEpaycoCheckout } from "@/lib/epayco-client";
 
 export default function SuscripcionPage() {
   const { user } = useUser();
@@ -29,27 +18,6 @@ export default function SuscripcionPage() {
     typeDoc: "CC",
     numberDoc: "",
   });
-
-  const loadEpayco = (): Promise<void> => {
-    return new Promise((resolve, reject) => {
-      if (window.ePayco?.checkout) { resolve(); return; }
-      const existing = document.querySelectorAll('script[src*="checkout.epayco.co"]');
-      existing.forEach(s => s.remove());
-      const script = document.createElement("script");
-      script.src = "https://checkout.epayco.co/checkout.js";
-      script.async = false;
-      script.onload = () => {
-        let attempts = 0;
-        const interval = setInterval(() => {
-          attempts++;
-          if (window.ePayco?.checkout) { clearInterval(interval); resolve(); }
-          else if (attempts > 100) { clearInterval(interval); reject(new Error("ePayco no cargó")); }
-        }, 100);
-      };
-      script.onerror = () => reject(new Error("No se pudo cargar ePayco"));
-      document.head.appendChild(script);
-    });
-  };
 
   const handlePagar = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -84,9 +52,7 @@ export default function SuscripcionPage() {
         throw new Error(data.error ?? "Error al iniciar el pago");
       }
 
-      const { key, test, ...paymentData } = data.config as { key: string; test: boolean } & Record<string, unknown>;
-      const handler = window.ePayco!.checkout.configure({ key, test });
-      handler.open(paymentData);
+      openEpaycoCheckout(data.config);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Error desconocido");
     } finally {

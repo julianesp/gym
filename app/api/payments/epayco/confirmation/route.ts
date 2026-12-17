@@ -64,7 +64,14 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ ok: true, ignored: estado });
   }
 
-  // 3) El monto debe cubrir la mensualidad (misma cifra que create-session).
+  // 3) Pago de prueba del super admin (test-session): solo se registra, nunca
+  //    activa nada. Sirve para confirmar qué P_KEY firmó (ver log "firma=").
+  if (String(body.get("x_extra3") ?? "") === "prueba") {
+    console.log(`[ePayco confirmation] PAGO DE PRUEBA aceptado ref=${refPayco} monto=${amount} firma=${matchedKey}`);
+    return NextResponse.json({ ok: true, test: true, signatureKey: matchedKey });
+  }
+
+  // 4) El monto debe cubrir la mensualidad (misma cifra que create-session).
   if (!(parseFloat(amount) >= MONTHLY_PRICE_COP) || currency.toUpperCase() !== "COP") {
     console.error(`[ePayco confirmation] monto inesperado ref=${refPayco} monto=${amount} ${currency}`);
     return NextResponse.json({ ok: true, warning: "monto inválido" });

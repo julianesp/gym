@@ -17,6 +17,7 @@ import {
 } from "lucide-react";
 import { UserButton } from "@clerk/nextjs";
 import GymDetailDrawer from "./GymDetailDrawer";
+import TestPaymentButton from "./TestPaymentButton";
 
 type GymState = "subscribed" | "trial" | "expired";
 
@@ -219,7 +220,10 @@ export default function SuperAdminClient() {
               <p className="text-gray-400">Vista completa del sistema GymSaaS</p>
             </div>
           </div>
-          <UserButton afterSignOutUrl="/sign-in" />
+          <div className="flex items-center gap-4">
+            <TestPaymentButton />
+            <UserButton afterSignOutUrl="/sign-in" />
+          </div>
         </div>
 
         {error && (
